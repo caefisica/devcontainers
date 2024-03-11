@@ -40,7 +40,7 @@ ENV LANG="es_ES.UTF-8" \
     PATH="${TEXDIR}/bin/aarch64-linux:${TEXDIR}/bin/x86_64-linux:${PATH}"
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales && \
+    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl-modules && \
     locale-gen ${LANG} && \
     update-locale LANG=${LANG} && \
     rm -rf /var/lib/apt/lists/*
