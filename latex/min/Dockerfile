@@ -8,7 +8,7 @@ WORKDIR /tmp/chktex-builder
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends g++ make curl && \
+    apt-get install -y --no-install-recommends g++ make curl wget && \
     curl -fL -o- ${CHKTEX_MIRROR}/chktex-${CHKTEX_VERSION}.tar.gz | tar xz --strip-components=1 && \
     ./configure && \
     make
@@ -46,6 +46,12 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /tmp/texlive
+
+RUN wget "${TEXLIVE_MIRROR}/install-tl-unx.tar.gz" && \
+    echo "05c8404a82bfa0d1c4cc6d8a00b0505f4c3408d6975de1d14673623eb00b81521a1fc52de69cf5086208676bc65f0b3cbfcdfbb8c72584738979f313afdef9af *install-tl-unx.tar.gz" | sha512sum --check && \
+    tar xzf install-tl-unx.tar.gz --strip-components=1 && \
+    rm install-tl-unx.tar.gz
+
 COPY <<EOF /tmp/texlive/profile.txt
 selected_scheme ${SCHEME}
 instopt_letter 1
@@ -57,8 +63,7 @@ tlpdbopt_install_docfiles ${DOCFILES}
 tlpdbopt_install_srcfiles ${SRCFILES}
 EOF
 
-RUN wget -qO- "${TEXLIVE_MIRROR}/install-tl-unx.tar.gz" | tar xz --strip-components=1 && \
-    export TEXLIVE_INSTALL_NO_CONTEXT_CACHE=1 && \
+RUN export TEXLIVE_INSTALL_NO_CONTEXT_CACHE=1 && \
     export TEXLIVE_INSTALL_NO_WELCOME=1 && \
     ./install-tl -profile /tmp/texlive/profile.txt -no-interaction -texdir ${TEXDIR} -texuserdir ${TEXUSERDIR} && \
     rm -rf /tmp/texlive ${TEXDIR}/*.log
