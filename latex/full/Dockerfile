@@ -41,7 +41,7 @@ ENV LANG="es_ES.UTF-8" \
     PATH="${TEXDIR}/bin/aarch64-linux:${TEXDIR}/bin/x86_64-linux:${PATH}"
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales && \
+    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl-modules && \
     locale-gen ${LANG} && \
     update-locale LANG=${LANG} && \
     apt-get clean autoclean && \
@@ -61,7 +61,7 @@ tlpdbopt_install_docfiles ${DOCFILES}
 tlpdbopt_install_srcfiles ${SRCFILES}
 EOF
 
-RUN wget -qO- "${TEXLIVE_MIRROR}/install-tl-unx.tar.gz" | tar xz --strip-components=1 && \
+RUN wget --no-check-certificate -qO- "${TEXLIVE_MIRROR}/install-tl-unx.tar.gz" | tar xz --strip-components=1 && \
     export TEXLIVE_INSTALL_NO_CONTEXT_CACHE=1 && \
     export TEXLIVE_INSTALL_NO_WELCOME=1 && \
     ./install-tl -profile /tmp/texlive/profile.txt -no-interaction -texdir ${TEXDIR} -texuserdir ${TEXUSERDIR} && \
