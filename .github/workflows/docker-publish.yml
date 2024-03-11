@@ -12,8 +12,8 @@ on:
       - opened
     branches:
       - 'pre-prod/**'
-    paths:
-      - latex/**
+#    paths:
+#      - latex/**
 
 env:
   REGISTRY: ghcr.io
