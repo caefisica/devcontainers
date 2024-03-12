@@ -63,9 +63,9 @@ tlpdbopt_install_docfiles ${DOCFILES}
 tlpdbopt_install_srcfiles ${SRCFILES}
 EOF
 
-RUN export TEXLIVE_INSTALL_NO_CONTEXT_CACHE=1 && \
-    export TEXLIVE_INSTALL_NO_WELCOME=1 && \
-    ./install-tl -profile /tmp/texlive/profile.txt -no-interaction -texdir ${TEXDIR} -texuserdir ${TEXUSERDIR} && \
+ENV TEXLIVE_BINDIR="${TEXDIR}/bin/${TARGETARCH}-linux"
+RUN export TEXLIVE_BINDIR && \
+    ./install-tl -profile /tmp/texlive/profile.txt -no-interaction -texdir ${TEXDIR} -texuserdir ${TEXUSERDIR} -bindir "${TEXLIVE_BINDIR}" && \
     rm -rf /tmp/texlive ${TEXDIR}/*.log
 
 RUN apt-get update && \
@@ -79,7 +79,7 @@ RUN apt-get update && \
 
 RUN echo "PATH=$PATH"
 RUN echo "TARGETARCH=$TARGETARCH"
-RUN ls -l "${TEXDIR}/bin/${TARGETARCH}-linux"
+RUN ls -l "${TEXDIR}/bin/x86_64-linux"
 RUN tlmgr update --self --all && \
     tlmgr install latexmk latexindent && \
     tlmgr update --all && \
