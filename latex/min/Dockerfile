@@ -82,7 +82,7 @@ RUN echo "Debugging PATH: ${PATH}" && \
     find /usr/local/texlive -name tlmgr -type f
 # ENV PATH="${PATH}:/usr/local/texlive/${TEXLIVE_VERSION}/bin/${TARGETARCH}-linux"
 ENV PATH="/usr/local/texlive/${TEXLIVE_VERSION}/bin/x86_64-linux:${PATH}"
-ENV PERL5LIB=/usr/local/texlive/${TEXLIVE_VERSION}/texmf-dist/scripts/texlive:/usr/local/texlive/${TEXLIVE_VERSION}/tlpkg
+# ENV PERL5LIB=/usr/local/texlive/${TEXLIVE_VERSION}/texmf-dist/scripts/texlive:/usr/local/texlive/${TEXLIVE_VERSION}/tlpkg
 
 RUN tlmgr update --self --all && \
     tlmgr install latexmk latexindent && \
