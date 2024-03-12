@@ -32,6 +32,7 @@ ARG SRCFILES=0
 ARG TEXLIVE_VERSION=2023
 ARG TEXLIVE_MIRROR="https://mirror.ctan.org/systems/texlive/tlnet"
 ARG DEBIAN_FRONTEND="noninteractive"
+
 ENV LANG="es_ES.UTF-8" \
     LANGUAGE="es_ES.UTF-8" \
     TERM="xterm" \
@@ -52,7 +53,8 @@ RUN wget --no-check-certificate "${TEXLIVE_MIRROR}/install-tl-unx.tar.gz" && \
     tar xzf install-tl-unx.tar.gz --strip-components=1 && \
     rm install-tl-unx.tar.gz
 
-COPY <<EOF /tmp/texlive/profile.txt
+COPY --from=chktex-builder /tmp/chktex-builder/chktex /usr/local/bin/chktex \
+     <<EOF /tmp/texlive/profile.txt
 selected_scheme ${SCHEME}
 instopt_letter 1
 instopt_adjustpath 0
@@ -66,9 +68,8 @@ EOF
 RUN export TEXLIVE_INSTALL_NO_CONTEXT_CACHE=1 && \
     export TEXLIVE_INSTALL_NO_WELCOME=1 && \
     ./install-tl -profile /tmp/texlive/profile.txt -no-interaction -texdir ${TEXDIR} -texuserdir ${TEXUSERDIR} && \
-    rm -rf /tmp/texlive ${TEXDIR}/*.log
-
-RUN apt-get update && \
+    rm -rf /tmp/texlive ${TEXDIR}/*.log && \
+    apt-get update && \
     apt-get install -y --no-install-recommends cpanminus make gcc libc6-dev && \
     cpanm -n -q --local-lib "${TEXDIR}/perl5" Log::Log4perl XString Log::Dispatch::File YAML::Tiny File::HomeDir Unicode::GCString && \
     apt-get remove -y cpanminus make gcc libc6-dev && \
@@ -82,8 +83,6 @@ RUN tlmgr update --self --all && \
     tlmgr install latexmk latexindent && \
     tlmgr update --all && \
     texhash
-
-COPY --from=chktex-builder /tmp/chktex-builder/chktex /usr/local/bin/chktex
 
 RUN tlmgr version && \
     latexmk -version && \
