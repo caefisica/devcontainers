@@ -35,9 +35,9 @@ ARG DEBIAN_FRONTEND="noninteractive"
 ENV LANG="es_ES.UTF-8" \
     LANGUAGE="es_ES.UTF-8" \
     TERM="xterm" \
-    TEXDIR="/usr/local/texlive/${TEXLIVE_VERSION}" \
+    TEXDIR="/usr/local/texlive" \
     TEXUSERDIR="/texlive-user" \
-    PATH="${PATH}"
+    PATH="${TEXDIR}/${TEXLIVE_VERSION}/bin/x86_64-linux:${PATH}"
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl perl-modules libencode-locale-perl && \
@@ -75,8 +75,6 @@ RUN apt-get update && \
     apt-get clean autoclean && \
     apt-get autoremove -y && \
     rm -rf /var/lib/{apt,dpkg,cache,log}/
-
-ENV PATH="/usr/local/texlive/${TEXLIVE_VERSION}/bin/x86_64-linux:${PATH}"
 
 RUN tlmgr update --self --all && \
     tlmgr install latexmk latexindent && \
