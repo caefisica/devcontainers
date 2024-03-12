@@ -36,7 +36,7 @@ ARG DEBIAN_FRONTEND="noninteractive"
 ENV LANG="es_ES.UTF-8" \
     LANGUAGE="es_ES:es" \
     TERM="xterm" \
-    TEXDIR="/usr/local/texlive" \
+    TEXDIR="/usr/local/texlive/${TEXLIVE_VERSION}" \
     TEXUSERDIR="/texlive-user" \
     PATH="${PATH}"
 
