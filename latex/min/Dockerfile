@@ -78,6 +78,8 @@ RUN apt-get update && \
     rm -rf /var/lib/{apt,dpkg,cache,log}/
 
 RUN echo "PATH=$PATH"
+RUN echo "TARGETARCH=$TARGETARCH"
+RUN ls -l "${TEXDIR}/bin/${TARGETARCH}-linux"
 RUN tlmgr update --self --all && \
     tlmgr install latexmk latexindent && \
     tlmgr update --all && \
