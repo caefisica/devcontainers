@@ -80,12 +80,13 @@ RUN echo "PATH=$PATH"
 RUN echo "Debugging PATH: ${PATH}" && \
     ls -la /usr/local/texlive/${TEXLIVE_VERSION}/bin/x86_64-linux/ && \
     find /usr/local/texlive -name tlmgr -type f
-ENV PATH="${PATH}:/usr/local/texlive/${TEXLIVE_VERSION}/bin/${TARGETARCH}-linux"
+# ENV PATH="${PATH}:/usr/local/texlive/${TEXLIVE_VERSION}/bin/${TARGETARCH}-linux"
+ENV PATH="/usr/local/texlive/${TEXLIVE_VERSION}/bin/x86_64-linux:${PATH}"
 ENV PERL5LIB=/usr/local/texlive/${TEXLIVE_VERSION}/texmf-dist/scripts/texlive:/usr/local/texlive/${TEXLIVE_VERSION}/tlpkg
 
-RUN perl /usr/local/texlive/2023/texmf-dist/scripts/texlive/tlmgr.pl update --self --all && \
-    perl /usr/local/texlive/2023/texmf-dist/scripts/texlive/tlmgr.pl install latexmk latexindent && \
-    perl /usr/local/texlive/2023/texmf-dist/scripts/texlive/tlmgr.pl update --all && \
+RUN tlmgr update --self --all && \
+    tlmgr install latexmk latexindent && \
+    tlmgr update --all && \
     texhash
 
 COPY --from=chktex-builder /tmp/chktex-builder/chktex /usr/local/bin/chktex
