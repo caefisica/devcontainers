@@ -77,6 +77,7 @@ RUN apt-get update && \
     apt-get autoremove -y && \
     rm -rf /var/lib/{apt,dpkg,cache,log}/
 
+RUN echo "PATH=$PATH"
 RUN tlmgr update --self --all && \
     tlmgr install latexmk latexindent && \
     tlmgr update --all && \
