@@ -38,10 +38,10 @@ ENV LANG="es_ES.UTF-8" \
     TERM="xterm" \
     TEXDIR="/usr/local/texlive" \
     TEXUSERDIR="/texlive-user" \
-    PATH="${TEXDIR}/bin/aarch64-linux:${TEXDIR}/bin/x86_64-linux:${PATH}"
+    PATH="${PATH}"
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl-modules libencode-locale-perl && \
+    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl perl-modules libencode-locale-perl && \
     locale-gen ${LANG} && \
     update-locale LANG=${LANG} && \
     apt-get clean autoclean && \
