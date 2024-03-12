@@ -53,8 +53,7 @@ RUN wget --no-check-certificate "${TEXLIVE_MIRROR}/install-tl-unx.tar.gz" && \
     tar xzf install-tl-unx.tar.gz --strip-components=1 && \
     rm install-tl-unx.tar.gz
 
-COPY --from=chktex-builder /tmp/chktex-builder/chktex /usr/local/bin/chktex \
-     <<EOF /tmp/texlive/profile.txt
+COPY <<EOF /tmp/texlive/profile.txt
 selected_scheme ${SCHEME}
 instopt_letter 1
 instopt_adjustpath 0
@@ -83,6 +82,8 @@ RUN tlmgr update --self --all && \
     tlmgr install latexmk latexindent && \
     tlmgr update --all && \
     texhash
+
+COPY --from=chktex-builder /tmp/chktex-builder/chktex /usr/local/bin/chktex
 
 RUN tlmgr version && \
     latexmk -version && \
