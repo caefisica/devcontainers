@@ -67,8 +67,9 @@ EOF
 RUN export TEXLIVE_INSTALL_NO_CONTEXT_CACHE=1 && \
     export TEXLIVE_INSTALL_NO_WELCOME=1 && \
     ./install-tl -profile /tmp/texlive/profile.txt -no-interaction -texdir ${TEXDIR} -texuserdir ${TEXUSERDIR} && \
-    rm -rf /tmp/texlive ${TEXDIR}/*.log && \
-    apt-get update && \
+    rm -rf /tmp/texlive ${TEXDIR}/*.log
+
+RUN apt-get update && \
     apt-get install -y --no-install-recommends cpanminus make gcc libc6-dev && \
     cpanm -n -q --local-lib "${TEXDIR}/perl5" Log::Log4perl XString Log::Dispatch::File YAML::Tiny File::HomeDir Unicode::GCString && \
     apt-get remove -y cpanminus make gcc libc6-dev && \
