@@ -40,7 +40,7 @@ ENV LANG="es_ES.UTF-8" \
     PATH="${PATH}"
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl-modules libencode-locale-perl && \
+    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl perl-modules libencode-locale-perl && \
     locale-gen ${LANG} && \
     update-locale LANG=${LANG} && \
     rm -rf /var/lib/apt/lists/*
