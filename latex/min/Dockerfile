@@ -35,9 +35,9 @@ ARG DEBIAN_FRONTEND="noninteractive"
 ENV LANG="es_ES.UTF-8" \
     LANGUAGE="es_ES.UTF-8" \
     TERM="xterm" \
-    TEXDIR="/usr/local/texlive" \
+    TEXDIR="/usr/local/texlive/${TEXLIVE_VERSION}" \
     TEXUSERDIR="/texlive-user" \
-    PATH="${TEXDIR}/${TEXLIVE_VERSION}/bin/x86_64-linux:${PATH}"
+    PATH="${PATH}"
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl perl-modules libencode-locale-perl && \
