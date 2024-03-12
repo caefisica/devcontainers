@@ -35,9 +35,9 @@ ARG DEBIAN_FRONTEND="noninteractive"
 ENV LANG="es_ES.UTF-8" \
     LANGUAGE="es_ES.UTF-8" \
     TERM="xterm" \
-    TEXDIR="/usr/local/texlive" \
+    TEXDIR="/usr/local/texlive/${TEXLIVE_VERSION}" \
     TEXUSERDIR="/texlive-user" \
-    PATH="${TEXDIR}/bin/aarch64-linux:${TEXDIR}/bin/x86_64-linux:${PATH}"
+    PATH="${PATH}"
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl-modules libencode-locale-perl && \
@@ -70,7 +70,6 @@ RUN export TEXLIVE_INSTALL_NO_CONTEXT_CACHE=1 && \
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends cpanminus make gcc libc6-dev && \
-    echo 'export PATH="${PATH}:${TEXDIR}/bin/${TARGETARCH}-linux"' >> ~/.bashrc && \
     cpanm -n -q --local-lib "${TEXDIR}/perl5" Log::Log4perl XString Log::Dispatch::File YAML::Tiny File::HomeDir Unicode::GCString && \
     apt-get remove -y cpanminus make gcc libc6-dev && \
     apt-get clean autoclean && \
@@ -78,14 +77,13 @@ RUN apt-get update && \
     rm -rf /var/lib/{apt,dpkg,cache,log}/
 
 RUN echo "PATH=$PATH"
-RUN echo "TARGETARCH=$TARGETARCH"
 RUN ls -l "${TEXDIR}/bin/${TARGETARCH}-linux"
+ENV PATH="${PATH}:/usr/local/texlive/${TEXLIVE_VERSION}/bin/${TARGETARCH}-linux"
+
 RUN tlmgr update --self --all && \
     tlmgr install latexmk latexindent && \
     tlmgr update --all && \
     texhash
-
-ENV PATH="${PATH}:${TEXDIR}/bin/${TARGETARCH}-linux"
 
 COPY --from=chktex-builder /tmp/chktex-builder/chktex /usr/local/bin/chktex
 
