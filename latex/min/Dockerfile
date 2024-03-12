@@ -77,7 +77,6 @@ RUN apt-get update && \
     rm -rf /var/lib/{apt,dpkg,cache,log}/
 
 RUN echo "PATH=$PATH"
-RUN ls -l "${TEXDIR}/bin/${TARGETARCH}-linux"
 ENV PATH="${PATH}:/usr/local/texlive/${TEXLIVE_VERSION}/bin/${TARGETARCH}-linux"
 
 RUN tlmgr update --self --all && \
