@@ -38,7 +38,7 @@ docker build -f latex/full/Dockerfile -t latex-full .   # or latex/min/Dockerfil
 
 ## What's inside
 
-- **TeX Live 2025** (`scheme-full` / `scheme-basic`) on Ubuntu 24.04, with `latexmk`, `latexindent`, `biber` and a Spanish locale.
+- **TeX Live 2026** (`scheme-full` / `scheme-basic`) on Ubuntu 24.04, with `latexmk`, `latexindent`, `biber` and a Spanish locale.
 - **Typst** — the compiler for the `.typ` templates.
 - **chktex** for linting.
 

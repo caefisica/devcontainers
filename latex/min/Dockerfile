@@ -40,7 +40,7 @@ LABEL org.opencontainers.image.title="LaTeX-min" \
 ARG SCHEME="scheme-basic"
 ARG DOCFILES=0
 ARG SRCFILES=0
-ARG TEXLIVE_VERSION=2025
+ARG TEXLIVE_VERSION=2026
 ARG TEXLIVE_MIRROR="https://mirror.ctan.org/systems/texlive/tlnet"
 ARG DEBIAN_FRONTEND="noninteractive"
 
