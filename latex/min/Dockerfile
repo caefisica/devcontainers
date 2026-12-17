@@ -8,7 +8,7 @@ WORKDIR /tmp/chktex-builder
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends g++ make curl wget ca-certificates && \
+    apt-get install -y --no-install-recommends g++ make curl wget ca-certificates perl && \
     curl -fL -o- ${CHKTEX_MIRROR}/chktex-${CHKTEX_VERSION}.tar.gz | tar xz --strip-components=1 && \
     ./configure && \
     make
