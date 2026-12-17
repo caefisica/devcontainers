@@ -2,14 +2,14 @@
 
 FROM ubuntu:noble AS chktex-builder
 ARG CHKTEX_VERSION=1.7.9
-ARG CHKTEX_MIRROR="http://download.savannah.gnu.org/releases/chktex"
+ARG CHKTEX_MIRROR="https://download.savannah.gnu.org/releases/chktex"
 
 WORKDIR /tmp/chktex-builder
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends g++ make curl wget ca-certificates perl && \
-    curl -fL -o- ${CHKTEX_MIRROR}/chktex-${CHKTEX_VERSION}.tar.gz | tar xz --strip-components=1 && \
+    curl -fL --retry 5 -o- ${CHKTEX_MIRROR}/chktex-${CHKTEX_VERSION}.tar.gz | tar xz --strip-components=1 && \
     ./configure && \
     make
 
