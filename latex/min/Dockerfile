@@ -1,18 +1,5 @@
 # syntax=docker/dockerfile:1.5
 
-FROM ubuntu:noble AS chktex-builder
-ARG CHKTEX_VERSION=1.7.9
-ARG CHKTEX_MIRROR="https://download.savannah.gnu.org/releases/chktex"
-
-WORKDIR /tmp/chktex-builder
-ENV DEBIAN_FRONTEND=noninteractive
-
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends g++ make curl wget ca-certificates perl && \
-    curl -fL --retry 5 -o- ${CHKTEX_MIRROR}/chktex-${CHKTEX_VERSION}.tar.gz | tar xz --strip-components=1 && \
-    ./configure && \
-    make
-
 FROM ubuntu:noble AS typst-builder
 ARG TYPST_VERSION=0.13.1
 ARG TARGETARCH
@@ -52,7 +39,7 @@ ENV LANG="es_ES.UTF-8" \
     PATH="${PATH}"
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl libencode-locale-perl wget curl ca-certificates xz-utils && \
+    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl libencode-locale-perl chktex wget curl ca-certificates xz-utils && \
     locale-gen ${LANG} && \
     update-locale LANG=${LANG} && \
     rm -rf /var/lib/apt/lists/*
@@ -96,7 +83,6 @@ RUN tlmgr update --self --all && \
     tlmgr update --all && \
     texhash
 
-COPY --from=chktex-builder /tmp/chktex-builder/chktex /usr/local/bin/chktex
 COPY --from=typst-builder /tmp/typst-builder/typst /usr/local/bin/typst
 
 RUN tlmgr version && \
