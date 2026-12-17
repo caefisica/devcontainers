@@ -1,38 +1,37 @@
-# 📦 Contenedores para LaTeX
+# LaTeX images
 
-Obtén entornos de desarrollo LaTeX listos para usar:
+Two variants of the same toolchain — TeX Live + Typst, latexmk, latexindent and chktex on Ubuntu 24.04.
 
-- 🚀 **Instalación Mínima** (en `carpeta min`): Ideal para usuarios avanzados que deseen una configuración liviana y rápida. Perfecto si ya sabes cómo agregar paquetes según lo necesites.
-  
-- 🌟 **Instalación Completa** (en `carpeta full`): Un entorno completo para aquellos que buscan una solución llave en mano. Incluye paquetes extensivos, soporte para español y manejo de archivos EPS. Toma más tiempo en abrirse.
+| Variant | TeX Live scheme | Size | Choose when |
+| --- | --- | --- | --- |
+| `latex-full` | `scheme-full` | Large | You want every package installed; the [caefisica templates](https://github.com/caefisica/latex-templates) compile with no extra setup |
+| `latex-min` | `scheme-basic` | Small | You know which packages you need and install them with `tlmgr install` |
 
-## 🛠 Uso Rápido
+Both images ship with a Spanish locale (`es_ES.UTF-8`) for documents written in Spanish. Set `LANG` to override.
 
-Para construir una de las imágenes Docker:
-
-```bash
-cd devcontainers/latex/ # 'min' para instalación mínima o 'full' para completa
-docker build -t [nombre_de_tu_imagen] .
-```
-
-**Ejemplo:** Para la instalación completa:
+## Build
 
 ```bash
-cd full
-docker build -t caefisica/latex-full .
+docker build -f latex/full/Dockerfile -t caefisica/latex-full .
+docker build -f latex/min/Dockerfile -t caefisica/latex-min .
 ```
 
-💡 **Nota:** Estos Dockerfiles están optimizados para GitHub Actions y usan el directorio `workspace`. Si los usas en una configuración estándar de Linux, podrías enfrentar problemas.
+## Run
 
-## 🌐 Características Detalladas
+Mount your document directory at `/workspace`:
 
-### Instalación Mínima
+```bash
+docker run --rm -v "$PWD:/workspace" -w /workspace \
+  caefisica/latex-full latexmk -pdf document.tex
+```
 
-- Configuración ligera de LaTeX.
-- Incluye paquetes esenciales.
+Typst works the same way:
 
-### Instalación Completa
+```bash
+docker run --rm -v "$PWD:/workspace" -w /workspace \
+  caefisica/latex-full typst compile main.typ
+```
 
-- Configuración extensa de LaTeX.
-- Soporte completo para español.
-- Manejo integrado de archivos EPS.
+## CI
+
+The images build and publish to `ghcr.io` on every push to `master` that touches `latex/`, on the first of each month, and on demand. Pull requests build both variants without pushing. Published images are signed with cosign.

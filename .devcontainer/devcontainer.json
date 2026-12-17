@@ -1,5 +1,5 @@
 {
-    "name": "Worker devcontainer",
+    "name": "Devcontainers",
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
     "customizations": {
         "vscode": {
