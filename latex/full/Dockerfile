@@ -17,6 +17,8 @@ FROM ubuntu:noble AS typst-builder
 ARG TYPST_VERSION=0.13.1
 ARG TARGETARCH
 
+WORKDIR /tmp/typst-builder
+
 RUN apt-get update && \
     apt-get install -y --no-install-recommends curl ca-certificates xz-utils && \
     case ${TARGETARCH} in amd64) ARCH=x86_64 ;; arm64) ARCH=aarch64 ;; *) ARCH=x86_64 ;; esac && \
