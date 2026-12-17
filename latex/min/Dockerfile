@@ -1,35 +1,33 @@
 # syntax=docker/dockerfile:1.5
 
-FROM ubuntu:mantic as chktex-builder
-ARG CHKTEX_VERSION=1.7.6
-ARG CHKTEX_MIRROR="http://download.savannah.gnu.org/releases/chktex"
+FROM ubuntu:noble AS typst-builder
+ARG TYPST_VERSION=0.13.1
+ARG TARGETARCH
 
-WORKDIR /tmp/chktex-builder
-ENV DEBIAN_FRONTEND=noninteractive
+WORKDIR /tmp/typst-builder
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends g++ make curl wget && \
-    curl -fL -o- ${CHKTEX_MIRROR}/chktex-${CHKTEX_VERSION}.tar.gz | tar xz --strip-components=1 && \
-    ./configure && \
-    make
+    apt-get install -y --no-install-recommends curl ca-certificates xz-utils && \
+    case ${TARGETARCH} in amd64) ARCH=x86_64 ;; arm64) ARCH=aarch64 ;; *) ARCH=x86_64 ;; esac && \
+    curl -fL -o- "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-${ARCH}-unknown-linux-musl.tar.xz" | tar xJ --strip-components=1
 
-FROM ubuntu:mantic
-ARG VARIANT="mantic"
+FROM ubuntu:noble
+ARG VARIANT="noble"
 ARG TARGETPLATFORM
 ARG TARGETOS
 ARG TARGETARCH
 
 LABEL org.opencontainers.image.title="LaTeX-min" \
-      org.opencontainers.image.authors="David Duran <contacto@altmails.com>" \
+      org.opencontainers.image.authors="@caefisica" \
       org.opencontainers.image.url="https://github.com/caefisica/devcontainers/" \
       org.opencontainers.image.documentation="https://github.com/caefisica/devcontainers/blob/master/latex/README.md" \
       org.opencontainers.image.source="https://github.com/caefisica/devcontainers/tree/master/latex" \
-      org.opencontainers.image.description="Un entorno mínimo de desarrollo de LaTeX. Ideal para usuarios avanzados que deseen una configuración liviana y rápida. Perfecto si ya sabes cómo agregar paquetes según lo necesites."
+      org.opencontainers.image.description="A minimal LaTeX + Typst development environment. Add packages with tlmgr as needed."
 
 ARG SCHEME="scheme-basic"
 ARG DOCFILES=0
 ARG SRCFILES=0
-ARG TEXLIVE_VERSION=2023
+ARG TEXLIVE_VERSION=2026
 ARG TEXLIVE_MIRROR="https://mirror.ctan.org/systems/texlive/tlnet"
 ARG DEBIAN_FRONTEND="noninteractive"
 
@@ -41,7 +39,7 @@ ENV LANG="es_ES.UTF-8" \
     PATH="${PATH}"
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl perl-modules libencode-locale-perl && \
+    apt-get install -y --no-install-recommends fontconfig vim neovim python3-pygments ttf-mscorefonts-installer ghostscript locales perl libencode-locale-perl chktex wget curl ca-certificates xz-utils && \
     locale-gen ${LANG} && \
     update-locale LANG=${LANG} && \
     rm -rf /var/lib/apt/lists/*
@@ -85,11 +83,12 @@ RUN tlmgr update --self --all && \
     tlmgr update --all && \
     texhash
 
-COPY --from=chktex-builder /tmp/chktex-builder/chktex /usr/local/bin/chktex
+COPY --from=typst-builder /tmp/typst-builder/typst /usr/local/bin/typst
 
 RUN tlmgr version && \
     latexmk -version && \
     texhash --version && \
-    chktex --version
+    chktex --version && \
+    typst --version
 
 WORKDIR /workspace
