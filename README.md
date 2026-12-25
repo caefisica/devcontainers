@@ -1,27 +1,31 @@
 # Devcontainers
 
-Pre-built development containers for [@caefisica](https://github.com/caefisica)
-projects: a working toolchain without a local install. Published to ghcr.io,
-signed with cosign.
+Container images with a working LaTeX and Typst toolchain, for
+[@caefisica](https://github.com/caefisica) projects. They run on amd64 and
+arm64.
 
 ```bash
-docker run --rm -v "$PWD:/workspace" -w /workspace \
+docker run --rm -v "$PWD:/workspace" \
   ghcr.io/caefisica/devcontainers/latex-full latexmk -pdf main.tex
 ```
 
-Or point a devcontainer at the image, as
-[latex-templates](https://github.com/caefisica/latex-templates) does:
+To use one as a devcontainer, name it in `.devcontainer/devcontainer.json`. The
+image sets the user and the VS Code extensions.
 
 ```json
 {
-    "name": "LaTeX",
-    "image": "ghcr.io/caefisica/devcontainers/latex-full:master"
+  "image": "ghcr.io/caefisica/devcontainers/latex-full"
 }
 ```
 
-Two variants: `latex-full` (TeX Live full scheme; compiles the
-[latex-templates](https://github.com/caefisica/latex-templates) designs with no
-setup) and `latex-min` (basic scheme; add packages with `tlmgr`). Both ship TeX
-Live 2026, Typst, latexmk, latexindent and chktex on Ubuntu 24.04.
+| Image        | TeX Live packages                                                                     |
+| ------------ | ------------------------------------------------------------------------------------- |
+| `latex-full` | All of them. Every [template](https://github.com/caefisica/latex-templates) compiles. |
+| `latex-min`  | The basic scheme and Spanish. Add the rest with `tlmgr install`.                      |
 
-[latex/README.md](latex/README.md) covers the variants and local builds.
+- TeX Live 2026, latexmk, latexindent and chktex
+- Typst, Pygments, Ghostscript and git
+- Liberation and DejaVu fonts, and a Spanish locale (set `LANG` to change it)
+- Signed with cosign, and tagged by date (`:2026-12-25`) to pin a version
+
+[Development](docs/development.md) covers building and testing the images.
