@@ -16,7 +16,10 @@ E = mc^2
 La energía de un cuerpo en reposo.
 \end{document}
 TEX
-echo 'La energía de un cuerpo en reposo: $E = m c^2$.' > document.typ
+
+cat > document.typ <<'TYP'
+La energía de un cuerpo en reposo: $E = m c^2$.
+TYP
 
 latexmk -pdf -interaction=nonstopmode -halt-on-error document.tex
 typst compile document.typ typst.pdf
