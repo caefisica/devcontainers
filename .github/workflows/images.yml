@@ -33,7 +33,7 @@ jobs:
       packages: write
     strategy:
       matrix:
-        variant: [full, min]
+        variant: [full, standard, min]
         arch: [amd64, arm64]
 
     steps:
@@ -78,7 +78,7 @@ jobs:
           provenance: mode=max
           outputs:
             type=image,name=${{ env.REPOSITORY }}/latex-${{ matrix.variant
-            }},push-by-digest=true,name-canonical=true,push=true,compression=zstd,force-compression=true
+            }},push-by-digest=true,name-canonical=true,push=true,compression=zstd,compression-level=9,force-compression=true
 
       - name: Save the digest
         if: github.ref == 'refs/heads/master'
@@ -105,7 +105,7 @@ jobs:
       packages: write
     strategy:
       matrix:
-        variant: [full, min]
+        variant: [full, standard, min]
     env:
       IMAGE: ghcr.io/caefisica/devcontainers/latex-${{ matrix.variant }}
 

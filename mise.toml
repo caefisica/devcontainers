@@ -28,6 +28,10 @@ run = "oxfmt ."
 description = "Build latex-min and check its tools"
 run = "docker build --build-arg VARIANT=min --target test-min ."
 
+[tasks."test:standard"]
+description = "Build latex-standard, check its tools and compile every template"
+run = "docker build --build-arg VARIANT=standard --build-context templates=https://github.com/caefisica/latex-templates.git --target test-standard ."
+
 [tasks."test:full"]
 description = "Build latex-full, check its tools and compile every template"
 run = "docker build --build-context templates=https://github.com/caefisica/latex-templates.git --target test-full ."

@@ -13,6 +13,25 @@ ARG TLNET=https://ftp.fau.de/ctan/systems/texlive/tlnet
 RUN tlmgr --repository "$TLNET" update --self \
     && tlmgr --repository "$TLNET" install babel-spanish chktex hyphen-spanish latexindent latexmk
 
+# The LaTeX collections, without the publisher classes and Asian languages: they
+# depend on fonts that make up most of the full tree.
+FROM texlive-min AS texlive-standard
+RUN tlmgr --repository "$TLNET" install \
+        biber \
+        biblatex \
+        collection-fontsrecommended \
+        collection-langspanish \
+        collection-latexextra \
+        collection-latexrecommended \
+        collection-luatex \
+        collection-mathscience \
+        collection-pictures \
+        collection-plaingeneric \
+        fontawesome \
+        sansmathaccent \
+        texcount \
+        xetex
+
 # hadolint ignore=DL3006
 FROM texlive-${VARIANT} AS texlive
 
@@ -70,10 +89,13 @@ COPY tests /tests
 USER vscode
 RUN /tests/toolchain.sh
 
-FROM test-min AS test-full
+FROM test-min AS test-standard
+RUN /tests/engines.sh
 # templates is a build context: a checkout of caefisica/latex-templates.
 # hadolint ignore=DL3022
 COPY --from=templates --chown=1000:1000 / /home/vscode/latex-templates
 RUN /tests/templates.sh /home/vscode/latex-templates
+
+FROM test-standard AS test-full
 
 FROM image

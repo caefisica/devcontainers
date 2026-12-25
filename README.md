@@ -6,7 +6,7 @@ arm64.
 
 ```bash
 docker run --rm -v "$PWD:/workspace" \
-  ghcr.io/caefisica/devcontainers/latex-full latexmk -pdf main.tex
+  ghcr.io/caefisica/devcontainers/latex-standard latexmk -pdf main.tex
 ```
 
 To use one as a devcontainer, name it in `.devcontainer/devcontainer.json`. The
@@ -14,14 +14,19 @@ image sets the user and the VS Code extensions.
 
 ```json
 {
-  "image": "ghcr.io/caefisica/devcontainers/latex-full"
+  "image": "ghcr.io/caefisica/devcontainers/latex-standard"
 }
 ```
 
-| Image        | TeX Live packages                                                                     |
-| ------------ | ------------------------------------------------------------------------------------- |
-| `latex-full` | All of them. Every [template](https://github.com/caefisica/latex-templates) compiles. |
-| `latex-min`  | The basic scheme and Spanish. Add the rest with `tlmgr install`.                      |
+| Image            | Download | TeX Live packages                                                           |
+| ---------------- | -------- | --------------------------------------------------------------------------- |
+| `latex-standard` | 0.4 GB   | LaTeX, maths, pictures, Spanish, common fonts, LuaLaTeX, XeLaTeX and biber. |
+| `latex-full`     | 2.2 GB   | All of them, with every font, language and publisher class.                 |
+| `latex-min`      | 0.2 GB   | The basic scheme and Spanish.                                               |
+
+Every [template](https://github.com/caefisica/latex-templates) compiles in
+`latex-standard` and `latex-full`. `tlmgr install` adds a missing package to any
+image.
 
 - TeX Live 2026, latexmk, latexindent and chktex
 - Typst, Pygments, Ghostscript and git
