@@ -7,9 +7,11 @@ FROM ghcr.io/typst/typst:0.15.1@sha256:032e292249bcd378480cc7c142cfa324b63ef8aad
 FROM texlive/texlive:latest-full@sha256:24face11dc1c64a6e650356a90ea8624d28ebabd83c2d5d7e4f611816d204b68 AS texlive-full
 
 FROM texlive/texlive:latest-basic@sha256:a237739d3789690a138bcac3665b43fe85315b168d5e3c15aa6f187f7b3b6ad0 AS texlive-min
+# The default, mirror.ctan.org, redirects to a random mirror that may be broken.
+ARG TLNET=https://ftp.fau.de/ctan/systems/texlive/tlnet
 # tlmgr refuses to install anything while a newer tlmgr exists.
-RUN tlmgr update --self \
-    && tlmgr install babel-spanish chktex hyphen-spanish latexindent latexmk
+RUN tlmgr --repository "$TLNET" update --self \
+    && tlmgr --repository "$TLNET" install babel-spanish chktex hyphen-spanish latexindent latexmk
 
 # hadolint ignore=DL3006
 FROM texlive-${VARIANT} AS texlive
