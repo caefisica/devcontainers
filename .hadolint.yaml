@@ -1,0 +1,2 @@
+ignored:
+  - DL3008 # Debian drops old package versions, so a pinned one stops building.
